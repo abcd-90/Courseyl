@@ -19,33 +19,12 @@ export default function HomePage() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [liveCourses, setLiveCourses] = useState<any[]>([]);
 
   useEffect(() => {
     fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => setIsAuthenticated(!!d?.authenticated))
       .catch(() => setIsAuthenticated(false));
-
-    fetch("/api/courses?limit=6", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.courses && Array.isArray(data.courses) && data.courses.length > 0) {
-          setLiveCourses(
-            data.courses.map((c: any) => ({
-              id: c.id,
-              title: c.title,
-              author: c.creator || "Instructor",
-              duration: c.duration,
-              addedBy: c.creatorName || "Creator",
-              learningCount: c.enrollmentCount || 1,
-              thumbnail: getCleanThumbnailUrl(c.thumbnailUrl, c.slug, c.source?.youtubeId),
-              slug: c.slug,
-            }))
-          );
-        }
-      })
-      .catch(() => {});
   }, []);
 
   // Tour section ref for 3D scroll tilt animation
@@ -101,60 +80,91 @@ export default function HomePage() {
     }
   }, []);
 
-  const sampleCourses = [
+  // Pinned curated high-demand courses shown permanently in the homepage Popular Courses section
+  const pinnedPopularCourses = [
     {
-      title: "Python for AI - Full Beginner Course",
-      author: "Dave Ebbelaar",
-      duration: "5h 16m",
-      addedBy: "ABHISHEK",
-      learningCount: 54,
-      thumbnail: "https://i.ytimg.com/vi/ygXn5nV5qFc/maxresdefault.jpg",
-      slug: "python-for-beginners-learn-coding-with-python-in-1-hour-7bjgi",
-    },
-    {
-      title: "Complete Agentic AI Course In 10 Hours- Langchain,...",
-      author: "Krish Naik",
-      duration: "11h 13m",
-      addedBy: "Bhanuranjan",
-      learningCount: 29,
-      thumbnail: "https://i.ytimg.com/vi/rV3HJ4LEZ7k/maxresdefault.jpg",
-      slug: "python-for-beginners-learn-coding-with-python-in-1-hour-7bjgi",
-    },
-    {
-      title: "Full-Stack AI Engineering Course (FastAPI, LLMs, Docker...)",
-      author: "Dave Ebbelaar",
-      duration: "3h 10m",
-      addedBy: "Manish",
-      learningCount: 26,
-      thumbnail: "https://i.ytimg.com/vi/XzjSx7u9mGw/maxresdefault.jpg",
-      slug: "next-js-15-react-19-full-stack-masterclass-3k8pq",
-    },
-    {
-      title: "Python Full Course for Beginners",
-      author: "Programming with Mosh",
-      duration: "2h 02m",
-      addedBy: "twotakesonly",
-      learningCount: 11,
-      thumbnail: "https://i.ytimg.com/vi/kqtD5dpn9C8/maxresdefault.jpg",
-      slug: "python-for-beginners-learn-coding-with-python-in-1-hour-7bjgi",
-    },
-    {
-      title: "Python Full Course for free 🐍",
-      author: "Bro Code",
-      duration: "12h 00m",
-      addedBy: "Prince",
-      learningCount: 8,
-      thumbnail: "https://i.ytimg.com/vi/ix9cRaBkVe0/maxresdefault.jpg",
-      slug: "python-for-beginners-learn-coding-with-python-in-1-hour-7bjgi",
-    },
-    {
-      title: "Harvard CS50's Introduction to Programming with Python ...",
+      id: "ccb0cb1d968d24e938a642d05",
+      title: "LangGraph Complete Course for Beginners – Complex AI Agents with Python",
       author: "freeCodeCamp.org",
-      duration: "15h 58m",
-      addedBy: "Durvesh",
-      learningCount: 7,
-      thumbnail: "https://i.ytimg.com/vi/nLRL_NcnK-4/maxresdefault.jpg",
-      slug: "python-for-beginners-learn-coding-with-python-in-1-hour-7bjgi",
+      duration: "3h 09m",
+      addedBy: "Noah Bennett",
+      learningCount: 711,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/jGg_1h0qzaM/hqdefault.jpg",
+        "langgraph-complete-course-for-beginners-complex-ai-agents-with-python-jgg1h",
+        "jGg_1h0qzaM"
+      ),
+      slug: "langgraph-complete-course-for-beginners-complex-ai-agents-with-python-jgg1h",
+    },
+    {
+      id: "c64c0194f62e34971a12547d8",
+      title: "Generative AI Full Course 2027 | Complete Gen AI Tutorial for Beginners",
+      author: "Sheryians Coding School",
+      duration: "2h 55m",
+      addedBy: "Daniel Brooks",
+      learningCount: 395,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/DN6pcIoW1qA/hqdefault.jpg",
+        "generative-ai-full-course-2027-complete-gen-ai-tutorial-for-beginners-dn6pc",
+        "DN6pcIoW1qA"
+      ),
+      slug: "generative-ai-full-course-2027-complete-gen-ai-tutorial-for-beginners-dn6pc",
+    },
+    {
+      id: "c6786201334a44e2885374871",
+      title: "Ethical Hacking in 12 Hours - Full Course - Learn to Hack!",
+      author: "The Cyber Mentors",
+      duration: "12h 16m",
+      addedBy: "Mariam Tariq",
+      learningCount: 892,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/fNzpcB7ODxQ/hqdefault.jpg",
+        "ethical-hacking-in-12-hours-full-course-learn-to-hack-fnzpc",
+        "fNzpcB7ODxQ"
+      ),
+      slug: "ethical-hacking-in-12-hours-full-course-learn-to-hack-fnzpc",
+    },
+    {
+      id: "cbbf5b71683da4e8e8dcd04a0",
+      title: "Next.js 16 Full Course | Build and Deploy a Production-Ready Full Stack App",
+      author: "JavaScript Mastery",
+      duration: "4h 10m",
+      addedBy: "Khadija Aslam",
+      learningCount: 401,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/I1V9YWqRIeI/hqdefault.jpg",
+        "next-js-16-full-course-build-and-deploy-a-production-ready-full-stack-app-i1v9y",
+        "I1V9YWqRIeI"
+      ),
+      slug: "next-js-16-full-course-build-and-deploy-a-production-ready-full-stack-app-i1v9y",
+    },
+    {
+      id: "cc30607ae17e54f37a65e1807",
+      title: "ReactJS Full Course | ReactJS - Learn Everything | Sheryians Coding School",
+      author: "Sheryians Coding School",
+      duration: "11h 15m",
+      addedBy: "Siddharth Joshi",
+      learningCount: 872,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/3LRZRSIh_KE/hqdefault.jpg",
+        "reactjs-full-course-reactjs-learn-everything-sheryians-coding-school-3lrzr",
+        "3LRZRSIh_KE"
+      ),
+      slug: "reactjs-full-course-reactjs-learn-everything-sheryians-coding-school-3lrzr",
+    },
+    {
+      id: "c7c03f07332ec457ab067c480",
+      title: "System Design Course – APIs, Databases, Caching, CDNs, Load Balancing & Production Infra",
+      author: "freeCodeCamp.org",
+      duration: "2h 05m",
+      addedBy: "Sneha Nair",
+      learningCount: 663,
+      thumbnail: getCleanThumbnailUrl(
+        "https://i.ytimg.com/vi/C842vFY5kRo/hqdefault.jpg",
+        "system-design-course-apis-databases-caching-cdns-load-balancing-production-c842v",
+        "C842vFY5kRo"
+      ),
+      slug: "system-design-course-apis-databases-caching-cdns-load-balancing-production-c842v",
     },
   ];
 
@@ -199,7 +209,7 @@ export default function HomePage() {
     "Bite-sized lessons, quizzes that replay what you missed, and a daily plan that fits your pace.";
   const heroPrimaryCta = settings?.structure?.heroPrimaryCtaLabel || "Start with a link";
   const heroSecondaryCta = settings?.structure?.heroSecondaryCtaLabel || "How it works";
-  const displayedHomeCourses = (liveCourses.length > 0 ? liveCourses : sampleCourses).slice(0, 6);
+  const displayedHomeCourses = pinnedPopularCourses;
 
   const sectionElements: Record<HomeSectionId, React.ReactNode> = {
     hero: (
