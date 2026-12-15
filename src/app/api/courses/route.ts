@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getCleanThumbnailUrl } from "@/lib/thumbnail";
+import { classifyCourse, COURSE_CATEGORIES } from "@/lib/courseCategories";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -192,9 +193,9 @@ export async function GET(req: Request) {
             },
           },
           chapters: {
-            include: {
-              lessons: {
-                select: { id: true, durationSeconds: true },
+            select: {
+              _count: {
+                select: { lessons: true },
               },
             },
           },
@@ -204,44 +205,21 @@ export async function GET(req: Request) {
       prisma.roadmap.count().catch(() => 1),
     ]);
 
-    const inferTags = (title: string, desc: string, difficulty: string) => {
-      const combined = `${title} ${desc}`.toLowerCase();
-      const tags: string[] = [];
-      if (combined.includes("python") || combined.includes("javascript") || combined.includes("coding") || combined.includes("programming") || combined.includes("c language") || combined.includes("backend")) {
-        tags.push("Programming");
-      }
-      if (combined.includes("ai") || combined.includes("llm") || combined.includes("agent") || combined.includes("langchain") || combined.includes("gpt") || combined.includes("data")) {
-        tags.push("AI & data");
-      }
-      if (combined.includes("web") || combined.includes("react") || combined.includes("full-stack") || combined.includes("frontend") || combined.includes("fastapi")) {
-        tags.push("Web development");
-      }
-      if (combined.includes("cloud") || combined.includes("docker") || combined.includes("redis") || combined.includes("devops") || combined.includes("kubernetes")) {
-        tags.push("Cloud & DevOps");
-      }
-      if (combined.includes("security") || combined.includes("ethical hacking") || combined.includes("cyber")) {
-        tags.push("Cybersecurity");
-      }
-      if (combined.includes("system design") || combined.includes("database") || combined.includes("sql") || combined.includes("algorithms") || combined.includes("cs50")) {
-        tags.push("CS fundamentals");
-      }
-      if (combined.includes("excel") || combined.includes("business") || combined.includes("finance") || combined.includes("marketing")) {
-        tags.push("Business & marketing");
-      }
-      if (tags.length === 0) {
-        tags.push("Programming");
-        tags.push(difficulty === "ADVANCED" ? "Advanced" : "General");
-      }
-      return tags.slice(0, 2);
+    const categoryNameMap = new Map(COURSE_CATEGORIES.map((cat) => [cat.id, cat.name]));
+
+    const inferTags = (title: string, desc: string, targetAudience: string | null | undefined) => {
+      const primaryId = classifyCourse(title, desc, targetAudience);
+      const primaryName = categoryNameMap.get(primaryId) || "Programming & DSA";
+      return [primaryName];
     };
 
     const formatted = courses.map((c) => {
       let lessonCount = 0;
       c.chapters.forEach((ch) => {
-        lessonCount += ch.lessons.length;
+        lessonCount += ch._count?.lessons || 0;
       });
 
-      const tags = inferTags(c.title, c.description || "", c.difficulty);
+      const tags = inferTags(c.title, c.description || "", c.targetAudience);
 
       return {
         id: c.id,

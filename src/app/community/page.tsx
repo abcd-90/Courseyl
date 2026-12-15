@@ -12,6 +12,7 @@ function CommunityContent() {
   const initialTab = searchParams.get("tab") === "roadmaps" ? "roadmaps" : "courses";
 
   const [courses, setCourses] = useState<any[]>([]);
+  const [totalCourses, setTotalCourses] = useState<number>(0);
   const [roadmaps, setRoadmaps] = useState<any[]>([]);
   const [roadmapsCount, setRoadmapsCount] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<"courses" | "roadmaps">(initialTab);
@@ -28,11 +29,14 @@ function CommunityContent() {
   }, [searchParams]);
 
   const fetchCommunityData = () => {
-    fetch("/api/courses?limit=100", { cache: "no-store" })
+    fetch("/api/courses?limit=500", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.courses)) {
           setCourses(data.courses);
+        }
+        if (typeof data.total === "number") {
+          setTotalCourses(data.total);
         }
         if (typeof data.roadmapsCount === "number") {
           setRoadmapsCount(data.roadmapsCount);
@@ -172,7 +176,7 @@ function CommunityContent() {
                     : "bg-black/10 dark:bg-white/10 text-ink-soft"
                 }`}
               >
-                {courses.length}
+                {totalCourses || courses.length}
               </span>
             </button>
 
