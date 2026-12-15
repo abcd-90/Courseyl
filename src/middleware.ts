@@ -61,12 +61,20 @@ export function middleware(request: NextRequest) {
 
   const isApi = pathname.startsWith("/api/");
 
-  // Allow SEO, social preview & AI/LLM assistants on public pages only (never /api/* or /admin)
+// Auth & private utility routes that should never appear in Google Search results
+const NOINDEX_PATH_RE =
+  /^\/(login|register|auth\/callback|dashboard|settings|notes|planner|inbox|generate|billing|studio-hub|admin)(\/|$)/i;
+
+// Allow SEO, social preview & AI/LLM assistants on public pages only (never /api/* or /admin)
   if (ALLOWED_BOT_RE.test(ua)) {
     if (isApi || pathname.startsWith("/admin")) {
       return new NextResponse("Access Denied", { status: 403 });
     }
-    return NextResponse.next();
+    const botRes = NextResponse.next();
+    if (NOINDEX_PATH_RE.test(pathname)) {
+      botRes.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return botRes;
   }
 
   // 2. Block empty User-Agent (unless internal localhost) or known scraping tools
@@ -104,6 +112,9 @@ export function middleware(request: NextRequest) {
   }
 
   const response = NextResponse.next();
+  if (NOINDEX_PATH_RE.test(pathname)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
   // Prevent caching of sensitive API responses by shared proxies/scrapers
   if (isApi) {
     response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
