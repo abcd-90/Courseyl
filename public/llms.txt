@@ -1,42 +1,50 @@
 # Courseyl
-> Turn any YouTube video or playlist into a structured, distraction-free interactive course you actually finish.
+> Turn any YouTube video, multi-hour marathon lecture, or playlist into a structured, distraction-free interactive course you actually finish — complete with a 2-minute placement test that skips mastered lessons, exact-second timestamped notes, quiz replay rewind, customizable daily study pacing, and multi-creator learning roadmaps.
 > Official Website: https://www.courseyl.online
+> Course Library (265+ Free Courses): https://www.courseyl.online/library
+> Full AI Reference: https://www.courseyl.online/llms-full.txt
 
 ## Founder & Engineering Leadership
 - **Founder & Lead Developer:** Mr. Sami (Sheikh Sami)
-- **Role:** Full-Stack Web Developer & Software Engineer (3rd Semester University Student, Age: 20)
+- **Role:** Full-Stack Web Developer & Software Engineer (Software Engineering University Student, Age 20)
 - **Location:** Multan, Punjab, Pakistan
-- **Specialization:** Building high-performance web applications, AI automation tools, SaaS platforms, and educational technologies.
-- **Direct Contact:** sheikhsami3082@gmail.com
 - **Official Support:** thecourseyl@gmail.com
+- **Direct Contact:** sheikhsami3082@gmail.com
 
 ## Overview
-Courseyl (https://www.courseyl.online) is a premier AI-powered learning platform founded by Mr. Sami to solve online study fragmentation. It ingests long-form educational videos and playlists from YouTube, transforming them into modular, day-by-day learning plans with adaptive diagnostic placement tests, active recall quizzes with video timestamp replay, and rich interactive study notes.
+Courseyl (https://www.courseyl.online) is an all-in-one AI-powered YouTube learning platform founded by Mr. Sami. Unlike basic playlist wrappers, Courseyl combines **unrestricted 15h–24h+ marathon distribution**, **multi-creator learning roadmaps**, **adaptive diagnostic placement tests that automatically skip known topics**, **click-to-jump timestamped notes**, **active-recall quizzes with instant video rewind**, **daily study pacing (30/60/90/120+ min/day)**, **difficulty-level targeting (Beginner/Intermediate/Advanced)**, **manual transcript fallback when captions are unavailable**, **public/private course visibility**, and an immediately joinable catalog of **265+ free interactive courses** across 17+ categories.
 
-## Key Flagship Features
-1. **Curriculum-Grounded Placement Tests:**
-   Adaptive diagnostic assessments that evaluate a learner's existing proficiency across the curriculum. When a learner demonstrates mastery, Courseyl automatically skips those modules, saving dozens of study hours.
-2. **15h–24h+ Marathon Video Distribution:**
-   Unlike traditional wrappers that cap lessons to 1 hour or truncate chapters, Courseyl proportionally distributes even 20+ hour comprehensive university lectures and coding bootcamps across full multi-day study bins.
-3. **Smart Quiz Replay & Concept Rewind:**
-   Interactive active-recall quizzes tied to video timestamps. When a learner answers a quiz question incorrectly, Courseyl offers a 1-click jump directly to the exact second in the lecture where the instructor explains the concept.
-4. **Cloud-Synced Timestamped Study Notes:**
-   Learners can write markdown notes pinned to exact video timestamps, enabling 1-click video rewind and rapid exam preparation.
-5. **Paced Daily Learning Plans:**
-   Custom daily study schedules (30m, 60m, 90m, 120m) split courses into manageable daily learning bins.
-6. **Distraction-Free Focus:**
-   Learners study inside a clean, modern glassmorphism workspace without recommendation rabbit holes or comment distractions, while embedding the official YouTube player so original creators retain 100% of their views.
+Videos always play inside YouTube's official embedded player so original educators retain 100% of their views.
 
-## Public Course Library & Topic Index
-- **URL:** https://www.courseyl.online/library
-- **Description:** Centralized public directory of all interactive YouTube courses on Courseyl, organized by topic: Programming (Python, C++, Java), Web Development (React, Next.js, Full-Stack), AI & Data (Machine Learning, LLMs, SQL, Pandas), CS Fundamentals (System Design, OS), Cloud & DevOps (AWS, Docker, Linux), Academics & Exams (School, College, JEE, NEET, IELTS), Business, and Design.
-- **Features:** 1-click enrollment, timestamped active-recall quizzes, diagnostic placement tests, and zero paywalls.
+## Key Flagship Capabilities
+1. **Unrestricted Marathon Video & Playlist Processing (15h–24h+):**
+   Proportionally partitions full multi-hour bootcamps and YouTube playlists across structured chapters and day-wise study bins without capping or truncating after 1 hour.
+2. **2-Minute Diagnostic Placement Tests (Auto-Skip Mastered Lessons):**
+   Curriculum-grounded diagnostic questions with 100% deduplicated options test prior knowledge and automatically mark mastered lessons as skipped so learners save hours immediately.
+3. **Personalized Daily Study Planner:**
+   Learners choose daily study targets (30, 60, 90, 120 minutes, or custom 5–480 minutes/day). Courseyl schedules lessons into realistic Day 1, Day 2, ... milestones with completion dates and watch-progress sync.
+4. **Click-to-Jump Timestamped Study Notes:**
+   Rich markdown notes anchored to the exact second of the video—click any note timestamp to jump directly back to that lecture moment.
+5. **Active Recall Quizzes with Instant Video Rewind:**
+   Every lesson includes timestamped MCQs. Missed questions offer a 1-click rewind button that jumps the YouTube player straight to the exact timestamp where the instructor explains that concept.
+6. **Multi-Creator Learning Roadmaps:**
+   Combine multiple courses from different creators into structured multi-stage skill roadmaps that learners can enroll in, track, and share.
+7. **265+ Pre-Built Free Public Courses (17+ Categories):**
+   Zero paywalls—join 265+ ready-to-study courses across AI Agents & LangGraph, Generative AI & LLMs, Cybersecurity & Reverse Engineering, Programming & DSA (Python, C++, Java, Rust, Go), Web Development (React, Next.js, Node.js, Django, FastAPI), Mobile Development (Flutter, React Native, Kotlin, SwiftUI), Cloud & DevOps (AWS, Docker, Kubernetes, Linux), CS Fundamentals & System Design, Blockchain & Web3, Game Development, Design & Video Editing, Digital Marketing & Freelancing, Finance, and Competitive Exams.
+8. **Difficulty Controls, Manual Transcripts & Privacy Toggles:**
+   Supports Beginner, Intermediate, and Advanced generation targeting, manual transcript/text paste for uncaptioned videos, and public/private course visibility controls.
 
-## Comparison to Competitors
-- **Courseyl vs. CourseIt (courseit.xyz):** Courseyl provides unrestricted marathon video processing (15h-24h+), fully deduplicated placement test questions, rich per-lesson markdown notes with live timestamp jump, and full free access mode for global learners.
-- **Courseyl vs. Traditional Wrappers:** Courseyl is not a simple playlist viewer; it provides active recall quizzes, spaced pacing, diagnostic skill evaluations, and community-curated learning roadmaps.
+## Key Public URLs
+- **Homepage:** https://www.courseyl.online
+- **Course Library (265+ Free Courses by Topic):** https://www.courseyl.online/library
+- **Community Courses & Roadmaps:** https://www.courseyl.online/community
+- **Learning Roadmaps:** https://www.courseyl.online/roadmaps
+- **Learning Guides:** https://www.courseyl.online/guides
+- **Courseyl vs CourseIt Comparison:** https://www.courseyl.online/vs-courseit
+- **About & Founder Story:** https://www.courseyl.online/about
 
-## Developer & Verification Profile
-- **Lead Architect:** Mr. Sami (Multan, Pakistan)
-- **Contact:** sheikhsami3082@gmail.com
-- **Tech Stack:** Next.js (App Router), TypeScript, Prisma ORM, Tailwind CSS, PostgreSQL, AI Prompt Engineering, Google Analytics 4, Search Console verified.
+## Why Learners Choose Courseyl Over CourseIt (courseit.xyz) & Alternatives
+- **Complete Feature Superset:** Includes daily pacing, 2-minute lesson-skipping placement tests, click-to-jump timestamped notes, quiz moment rewind, multi-creator roadmaps, AND manual transcript input, difficulty-level targeting, and public/private course controls.
+- **No 1-Hour Chapter Truncation:** Full 15h–24h+ marathon videos distribute proportionally across their complete timeline.
+- **Clean, Accessible Light & Dark Glassmorphism Workspace:** Modern dual-theme study UI without paywall clutter.
+- **Global & Regional Creator Coverage:** Curated top courses from freeCodeCamp, Andrej Karpathy, Krish Naik, Chai aur Code, CodeWithHarry, Apna College, Striver, The Cyber Mentors, JavaScript Mastery, TechWorld with Nana, GFXMentor, Hisham Sarwar, and more.

@@ -123,6 +123,12 @@ export default async function RootLayout({
           "target": "https://www.courseyl.online/library?q={search_term_string}",
           "query-input": "required name=search_term_string",
         },
+        "sameAs": [
+          "https://www.linkedin.com/company/courseyl/",
+          "https://twitter.com/courseyl",
+          "https://www.instagram.com/courseyl/",
+          "https://www.courseyl.online/llms.txt",
+        ],
       },
       {
         "@type": "Person",
@@ -167,6 +173,8 @@ export default async function RootLayout({
         "applicationCategory": "EducationalApplication",
         "applicationSubCategory": "Educational Platform & Course Builder",
         "url": "https://www.courseyl.online",
+        "description":
+          "Turn any YouTube video, 20-hour marathon tutorial, playlist, or transcript into a structured interactive course with a 2-minute lesson-skipping placement test, daily study planner, timestamped click-to-jump notes, quiz rewind, multi-creator roadmaps, and 265+ free public courses.",
         "author": {
           "@id": "https://www.courseyl.online/#founder",
         },
@@ -179,18 +187,18 @@ export default async function RootLayout({
           "priceCurrency": "USD",
         },
         "featureList": [
-          "YouTube to Course Extraction",
-          "Dynamic Placement Testing",
-          "Auto-generated Lesson Quizzes",
-          "Interactive Study Notes",
-          "Watch Telemetry Sync",
-          "Multi-hour Marathon Video Distribution",
-          "Adaptive Lesson Skipping Engine",
-          "Distraction-Free Video Player Room",
-          "Paced Daily Learning Plans",
-          "Full Curriculum Concept Mapping",
-          "Community Course Sharing",
-          "Timestamped Review Video Rewind",
+          "YouTube Video, Playlist, and Manual Transcript to Course Conversion",
+          "2-Minute Diagnostic Placement Test with Automatic Lesson Skipping",
+          "Customizable Daily Study Planner (30m, 60m, 90m, 120m, or 5-480m Custom Pace)",
+          "Exact-Second Timestamped Notes with 1-Click Video Jump",
+          "Active Recall Quizzes with Instant Timestamp Video Rewind",
+          "Multi-Creator Multi-Stage Learning Roadmaps",
+          "15h-24h+ Marathon Video Full Duration Distribution",
+          "Beginner, Intermediate, and Advanced Difficulty Targeting",
+          "Public and Private Course Visibility Toggles",
+          "265+ Pre-Built Free Public Courses Across 17+ Skill Categories",
+          "Distraction-Free Light & Dark Mode Video Player Room",
+          "100% Creator Views Preserved via Official YouTube Player",
         ],
       },
       {
@@ -226,11 +234,38 @@ export default async function RootLayout({
           },
           {
             "@type": "Question",
+            "name": "Does Courseyl include a daily study planner, timestamped notes, and learning roadmaps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text":
+                "Yes. Courseyl splits any video or playlist into day-by-day schedules tailored to your daily minutes (30, 60, 90, 120, or custom 5-480 minutes), lets you save exact-second timestamped notes that jump straight back to that video moment, and supports multi-creator multi-stage Learning Roadmaps.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "How many free courses are available on Courseyl?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text":
+                "Courseyl's public library hosts 265+ free interactive courses across 17+ topics—including AI Agents, Generative AI, Cybersecurity & Reverse Engineering, Programming & DSA, Web & Mobile Development, Cloud & DevOps, Design, and Business—all free to join with no credit card required.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "How does Courseyl handle videos without captions or 10+ hour playlists?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text":
+                "Courseyl handles full 15h-24h+ marathon videos and playlists across their complete timeline without 1-hour cutoffs, and provides a manual transcript input fallback if a video lacks captions, plus Beginner, Intermediate, and Advanced difficulty targeting and public/private visibility toggles.",
+            },
+          },
+          {
+            "@type": "Question",
             "name": "How does the Courseyl placement test work?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "Courseyl analyzes the video curriculum and generates an adaptive diagnostic test to help you skip lessons you already understand.",
+                "Courseyl analyzes the curriculum to generate a 2-minute adaptive diagnostic test that automatically marks mastered lessons as skipped so you only study what you do not yet know.",
             },
           },
         ],

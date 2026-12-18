@@ -35,51 +35,90 @@ export const metadata: Metadata = {
 export default function VsCourseItPage() {
   const comparisonItems = [
     {
+      feature: "Pre-Built Public Course Library",
+      courseyl: "265+ free interactive courses across 17+ topics (AI Agents, Cybersecurity, DSA, Web, DevOps & Design)",
+      courseit: "Pre-built course library with stricter exploration limits",
+      highlight: true,
+    },
+    {
+      feature: "Input Flexibility & Manual Transcripts",
+      courseyl: "YouTube videos, multi-video playlists, PLUS manual transcript/text fallback when captions are missing",
+      courseit: "Standard YouTube video and playlist link inputs",
+      highlight: true,
+    },
+    {
+      feature: "Daily Study Planner & Pacing",
+      courseyl: "Custom daily minutes (30m, 60m, 90m, 120m, or 5–480m/day) splitting full 24h+ courses into daily bins",
+      courseit: "Daily study pacing presets",
+      highlight: false,
+    },
+    {
+      feature: "Multi-Creator Learning Roadmaps",
+      courseyl: "Multi-stage Learning Roadmaps linking courses across top creators with shareable progress tracking",
+      courseit: "Playlist/course roadmap sequences",
+      highlight: false,
+    },
+    {
       feature: "Full Video Duration Distribution",
-      courseyl: "Supports 15h–24h+ marathon YouTube videos with full chapter distribution",
-      courseit: "Capped to shorter 1-hour durations or truncated chapters",
+      courseyl: "Supports 15h–24h+ marathon YouTube videos with full proportional chapter distribution",
+      courseit: "May cap or truncate longer multi-hour chapters",
       highlight: true,
     },
     {
       feature: "Curriculum-Grounded Placement Tests",
-      courseyl: "Adaptive tests with 100% deduplicated options & smart lesson skipping",
-      courseit: "Basic quiz questions without deep deduplication",
+      courseyl: "2-minute adaptive test with 100% deduplicated options that automatically skips known lessons",
+      courseit: "Placement test lesson skipping",
       highlight: true,
     },
     {
-      feature: "Smart Quiz Replay & Video Rewind",
-      courseyl: "Instant video jump to exact timestamp when a quiz concept needs review",
-      courseit: "Generic feedback without direct timestamp jumping",
+      feature: "Difficulty Targeting & Privacy Controls",
+      courseyl: "Choose Beginner, Intermediate, or Advanced quiz depth + toggle courses Public or Private anytime",
+      courseit: "Single default difficulty & standard course visibility",
       highlight: true,
     },
     {
-      feature: "Timestamped Notes & Live Video Sync",
-      courseyl: "Per-lesson rich notes pinned to exact video seconds with cloud sync",
-      courseit: "Basic unlinked text notes",
-      highlight: false,
-    },
-    {
-      feature: "Paced Daily Learning Plans",
-      courseyl: "Customizable daily study pace (30m, 60m, 90m, 120m) with day bins",
-      courseit: "Fixed pacing structures",
+      feature: "Timestamped Notes & Quiz Video Rewind",
+      courseyl: "Exact-second click-to-jump notes + instant video rewind directly to the moment an answer is explained",
+      courseit: "Notes and quiz feedback",
       highlight: false,
     },
     {
       feature: "Light & Dark Mode Glassmorphism",
-      courseyl: "Refined theme switcher with signature frosted glassmorphism",
-      courseit: "Single-theme interface",
+      courseyl: "Synced light sunrise & dark dusk themes with full keyboard and mobile responsiveness",
+      courseit: "Standard single/limited theme controls",
       highlight: false,
-    },
-    {
-      feature: "Free Community Access & Course Discovery",
-      courseyl: "100% free community sharing and public course enrollment",
-      courseit: "Strict limits on course exploration",
-      highlight: true,
     },
   ];
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is Courseyl better than CourseIt for turning YouTube videos into courses?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Courseyl includes daily study pacing (30–480 min/day), 2-minute lesson-skipping placement tests, exact-second timestamped notes, quiz video rewind, and multi-creator roadmaps—plus difficulty targeting, manual transcript input for uncaptioned videos, public/private visibility toggles, 24h+ marathon distribution, and 265+ free public courses.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How many free courses can I join on Courseyl?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can join 265+ pre-built interactive courses in Courseyl's Course Library across 17+ topics completely free without a credit card.",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfcfa] dark:bg-[#0a0f0c] text-[#0f1611] dark:text-[#f1f3ea] transition-colors">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <MarketingNavbar />
 
       <main className="flex-1 max-w-5xl mx-auto px-6 pt-36 pb-24 w-full">
@@ -110,10 +149,10 @@ export default function VsCourseItPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/courses"
+              href="/library"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#0f1611]/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5 font-medium text-base transition-colors"
             >
-              Explore Public Courses
+              Browse 265+ Free Courses
             </Link>
           </div>
         </div>

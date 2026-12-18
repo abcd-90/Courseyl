@@ -244,6 +244,11 @@ export function CourseItFooter() {
                     Course library
                   </Link>
                 </li>
+                <li>
+                  <Link prefetch={true} className="text-[#0f1611]/80 hover:text-[#0f1611] hover:underline" href="/guides">
+                    Guides
+                  </Link>
+                </li>
               </ul>
             </div>
 
