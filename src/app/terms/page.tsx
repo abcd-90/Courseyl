@@ -1,8 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import { MarketingNavbar } from "@/components/MarketingNavbar";
 import { CourseItFooter } from "@/components/CourseItFooter";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Terms of service for using Courseyl to convert educational YouTube videos into interactive courses.",
+  alternates: {
+    canonical: "https://www.courseyl.online/terms",
+  },
+};
 
 export default function TermsPage() {
   return (

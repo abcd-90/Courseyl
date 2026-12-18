@@ -1,8 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import { MarketingNavbar } from "@/components/MarketingNavbar";
 import { CourseItFooter } from "@/components/CourseItFooter";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How Courseyl handles account details, study progress, notes, and public YouTube metadata.",
+  alternates: {
+    canonical: "https://www.courseyl.online/privacy",
+  },
+};
 
 export default function PrivacyPage() {
   return (

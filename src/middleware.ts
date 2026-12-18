@@ -63,7 +63,15 @@ export function middleware(request: NextRequest) {
 
 // Auth & private utility routes that should never appear in Google Search results
 const NOINDEX_PATH_RE =
-  /^\/(login|register|auth\/callback|dashboard|settings|notes|planner|inbox|generate|billing|studio-hub|admin)(\/|$)/i;
+  /^(?:\/(?:login|register|auth\/callback|dashboard|settings|notes|planner|inbox|generate|billing|plans|studio-hub|admin|courses|roadmaps\/new)(?:\/|$)|\/courses\/[^/]+\/(?:learn|placement-test)(?:\/|$)|\/build(?:\/|$))/i;
+
+// Note: /courses (exact My Courses dashboard) is private/noindex, while /courses/[slug] stays indexable
+const IS_PUBLIC_COURSE_DETAIL_RE = /^\/courses\/[^/]+\/?$/i;
+
+function shouldNoindexPath(pathname: string): boolean {
+  if (IS_PUBLIC_COURSE_DETAIL_RE.test(pathname)) return false;
+  return NOINDEX_PATH_RE.test(pathname);
+}
 
 // Allow SEO, social preview & AI/LLM assistants on public pages only (never /api/* or /admin)
   if (ALLOWED_BOT_RE.test(ua)) {
@@ -71,7 +79,7 @@ const NOINDEX_PATH_RE =
       return new NextResponse("Access Denied", { status: 403 });
     }
     const botRes = NextResponse.next();
-    if (NOINDEX_PATH_RE.test(pathname)) {
+    if (shouldNoindexPath(pathname)) {
       botRes.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
     return botRes;
@@ -112,7 +120,7 @@ const NOINDEX_PATH_RE =
   }
 
   const response = NextResponse.next();
-  if (NOINDEX_PATH_RE.test(pathname)) {
+  if (shouldNoindexPath(pathname)) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   // Prevent caching of sensitive API responses by shared proxies/scrapers

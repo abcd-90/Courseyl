@@ -21,13 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/courses`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/vs-courseit`,
+      url: `${baseUrl}/library`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
@@ -36,10 +30,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/community`,
       lastModified: new Date(),
       changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/roadmaps`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/library`,
+      url: `${baseUrl}/vs-courseit`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,

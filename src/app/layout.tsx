@@ -44,9 +44,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     creator: "Mr. Sami (Sheikh Sami)",
     publisher: "Courseyl",
-    alternates: {
-      canonical: "https://www.courseyl.online",
-    },
     openGraph: {
       type: "website",
       locale: "en_US",
@@ -123,7 +120,7 @@ export default async function RootLayout({
           "Courseyl turns any YouTube video or playlist into structured courses with active recall quizzes, interactive notes, and personalized diagnostic placement tests.",
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://www.courseyl.online/courses?q={search_term_string}",
+          "target": "https://www.courseyl.online/library?q={search_term_string}",
           "query-input": "required name=search_term_string",
         },
       },
